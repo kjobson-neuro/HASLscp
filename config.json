@@ -1,0 +1,27 @@
+{
+  "config": {
+    "T1b": 1.65,
+    "lamb": 0.9,
+    "alpha": 0.85,
+    "alphaBS": 1,
+    "generate_t1": false,
+    "skip_extended": false,
+    "subject_id": ""
+  },
+  "inputs": {
+    "dicom_asl": {
+      "base": "file",
+      "location": {
+        "path": "/flywheel/v0/input/asl/ASL_FILE.zip",
+        "name": "ASL_FILE.zip"
+      }
+    },
+    "dicom_m0": {
+      "base": "file",
+      "location": {
+        "path": "/flywheel/v0/input/M0/M0_FILE.zip",
+        "name": "M0_FILE.zip"
+      }
+    }
+  }
+}

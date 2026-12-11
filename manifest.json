@@ -1,0 +1,107 @@
+{
+  "author": "Jiekai Zhu  <jiekaiz@seas.upenn.edu>",
+  "maintainer": "Katie Jobson <k.r.jobson@gmail.com>",
+  "cite": "",
+  "name": "haslscp",
+  "source": "",
+  "url": "https://github.com/kjobson-neuro/HASLscp",
+  "label": "HASL Multi-PLD Processing",
+  "description": "Gear for multi-PLD HASL minimal processing",
+  "command": "/flywheel/v0/pipeline_multiPLD.sh",
+  "config": {
+    "T1b": {
+      "default": 1.65,
+      "description": "",
+      "type": "number"
+    },
+    "lamb": {
+      "default": 0.9,
+      "description": "lambda",
+      "type": "number"
+    },
+    "alpha": {
+      "default": 0.8,
+      "description": "",
+      "type": "number"
+    },
+    "alphaBS": {
+      "default": 0.85,
+      "description": "",
+      "type": "number"
+    },
+    "generate_t1": {
+      "default": false,
+      "description": "Generate a T1 map from the M0 (step 4). If off, the model uses a constant T1 equal to T1b.",
+      "type": "boolean"
+    },
+    "skip_extended": {
+      "default": false,
+      "description": "Skip registration, ROI statistics, visualization and PDF reports.",
+      "type": "boolean"
+    },
+    "subject_id": {
+      "default": "",
+      "description": "Subject ID used to name outputs. If empty, the Flywheel subject label is used.",
+      "type": "string"
+    }
+  },
+  "license": "MIT",
+  "version": "0.5.0",
+  "environment": {
+    "FLYWHEEL": "/flywheel/v0",
+    "ANTSPATH": "/opt/ants-2.5.4/bin",
+    "PATH": ":/opt/freesurfer/bin:/opt/freesurfer/tktools:/opt/freesurfer/mni/bin:/opt/fsl-6.0.7.1/bin:/opt/ants-2.5.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "LANG": "en_US.UTF-8",
+    "PWD": "/flywheel/v0",
+    "PYTHONPATH": "/usr/local/lib/python3.10/dist-packages:/usr/local/flywheel/lib/",
+    "BASEDIR": "/opt/base",
+    "MINC_LIB_DIR": "/opt/freesurfer/mni/lib",
+    "FREESURFER_HOME": "/opt/freesurfer",
+    "MINC_BIN_DIR": "/opt/freesurfer/mni/bin",
+    "PYTHONNOUSERSITE": "1",
+    "FSLDIR": "/opt/fsl-6.0.7.1",
+    "FUNCTIONALS_DIR": "/opt/freesurfer/sessions",
+    "FSLMULTIFILEQUIT": "TRUE",
+    "OS": "Linux",
+    "PERL5LIB": "/opt/freesurfer/mni/lib/perl5/5.8.5",
+    "FSLGECUDAQ": "cuda.q",
+    "MNI_DIR": "/opt/freesurfer/mni",
+    "FSLOUTPUTTYPE": "NIFTI_GZ",
+    "MNI_PERL5LIB": "/opt/freesurfer/mni/lib/perl5/5.8.5",
+    "LOCAL_DIR": "/opt/freesurfer/local",
+    "FS_OVERRIDE": "0",
+    "FSF_OUTPUT_FORMAT": "nii.gz",
+    "MNI_DATAPATH": "/opt/freesurfer/mni/data",
+    "LC_ALL": "C.UTF-8",
+    "SUBJECTS_DIR": "/opt/freesurfer/subjects",
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "LIBOMP_USE_HIDDEN_HELPER_TASK": "0",
+    "LIBOMP_NUM_HIDDEN_HELPER_THREADS": "0",
+    "DEBIAN_FRONTEND": "noninteractive",
+    "FSLTCLSH": "/opt/fsl-6.0.7.1/bin/fsltclsh",
+    "FSLWISH": "/opt/fsl-6.0.7.1/bin/fslwish"
+  },
+  "custom": {
+    "gear-builder": {
+      "category": "analysis",
+      "image": "kjobson/haslscp:0.5.0"
+    },
+    "flywheel": {
+      "suite": "BrainScienceCenter"
+    }
+  },
+  "inputs": {
+    "api_key": {
+      "base": "api-key"
+    },
+    "m0": {
+      "base": "file",
+      "description": "Full path to the dicom input files"
+    },
+    "asl": {
+      "base": "file",
+      "description": "Full path to the dicom input files"
+    }
+  }
+}
